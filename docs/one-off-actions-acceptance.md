@@ -13,16 +13,16 @@ and did not replace protected execution main during the exercise.
 
 | Requirement | Result | Evidence |
 | --- | --- | --- |
-| Good update | Verified: both required applications PASS, one execution each | [Validation run](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35925744830) |
-| Deliberate failure | Verified: one required application FAIL, the other PASS | [Failure run](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35926329590) |
+| Good update | Verified: both required applications PASS, one execution each | Validation run 35925744830 |
+| Deliberate failure | Verified: one required application FAIL, the other PASS | Failure run 35926329590 |
 | Failure evidence | Verified: unique failed execution joined to an application-failure Event by run/session/application; screenshot directly references that execution | Exact identifiers, image bytes and hash retained privately |
-| Sanitized artifacts | Verified: both downloaded ZIPs match GitHub SHA-256 digests; manifests, private-evidence backlinks and private-value scans pass | [PASS artifact](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35925744830/artifacts/10779011660), [FAIL artifact](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35926329590/artifacts/10779940069) |
+| Sanitized artifacts | Verified: both downloaded ZIPs match GitHub SHA-256 digests; manifests, private-evidence backlinks and private-value scans pass | PASS artifact 10779011660 (run 35925744830), FAIL artifact 10779940069 (run 35926329590) |
 | Restoration after each scenario | Verified: 23.01 executable/version/hash, no disabled copy, fresh required-application PASS and drained sessions | Separate private supervision and readiness records |
-| Failure issue | Verified open; promotion and Continuous Testing skipped | [Issue #4](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/issues/4) |
-| Good-update issue closure | Not exercised: the validate-only runner could not execute promotion/handoff | [Issue #3 remains open](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/issues/3) |
+| Failure issue | Verified open; promotion and Continuous Testing skipped | Issue #4 |
+| Good-update issue closure | Not exercised: the validate-only runner could not execute promotion/handoff | Issue #3 remains open |
 | Manual approval and manual simulated promotion | Blocked: no verified authoritative approval-time producer satisfies the existing correlation contract; runner access was also validate-only | [Approval evidence](approval-evidence.md) |
 | Actions Continuous Test handoff and new iteration | Not exercised: promotion did not complete and the runner allowed validation only | Earlier independent local workload observations remain in the [local walkthrough](tested-lab-walkthrough.md) |
-| Protected execution-copy publication | Pending normal source and protected-main PR review | [Source PR #3](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/pull/3), [source PR #4](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/pull/4), [generated-copy PR #2](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/pull/2) |
+| Protected execution-copy publication | Pending normal source and protected-main PR review | [Source PR #3](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/pull/3), [source PR #4](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/pull/4), generated-copy PR #2 |
 
 The good workflow's validation job succeeded. The independent supervisor canceled
 its blocked downstream flow, so the overall run is canceled. The deliberate-failure
@@ -112,7 +112,7 @@ The first Actions attempt failed during checkout, before configuration or target
 mutation. A launched process must use the dedicated account's HOME, USERPROFILE,
 APPDATA, LOCALAPPDATA, TEMP and PowerShell module paths. Explicitly setting those
 paths resolved the checkout failure without exposing the control profile. The
-failed setup attempt is retained as [run 35925205462](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35925205462).
+failed setup attempt is retained as run 35925205462.
 
 A pre-dispatch baseline workload also exposed an offline assigned launcher. LE
 returned launcherCapacityExceeded with zero application executions, and the gate
@@ -144,7 +144,7 @@ The source fix passed 150 tests in PowerShell 5.1 and 7, lint in both shells, sy
 PASS/FAIL/INCONCLUSIVE bundle verification and static workflow/pin checks. Its hosted
 [source CI](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/actions/runs/35922822624)
 also passed. Final [source CI at 37df135](https://github.com/LoginVSI/LoginEnterprise-PatchValidationGate/actions/runs/35928123767)
-and [candidate CI at 2ac0b86](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35928425557)
+and candidate CI at 2ac0b86 (run 35928425557)
 each recorded 150 passed, zero failed and zero skipped in both shells. These are
 offline checks; they do not establish live recovery through the helper or manual
 approval acceptance.
@@ -152,7 +152,7 @@ approval acceptance.
 ## Automatic-mode acceptance, 2026-09-24 UTC
 
 The authorized bounded batch used the existing `promotion_mode=auto` path in
-[run 35938835197](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35938835197).
+run 35938835197.
 It ran execution `8ac4d9eabe60185886dd0ef79b318f3bf2b6f767`, exported from source
 `c4e80c84f1bb1185a3117086ba49d387dcf715b8`. The newer source proxy helper was not
 executed. Its live verification remains the earlier read-only query; apply and
@@ -160,10 +160,10 @@ revert through that helper remain covered offline.
 
 | Stage | Observed result | Evidence |
 | --- | --- | --- |
-| Application validation | PASS; both required applications executed once with zero failures | [Validation artifact](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35938835197/artifacts/10783618332) |
-| Automatic simulated promotion | Succeeded; `promotionMode=auto`, `approvedBy=policy`, `simulated=true` | [Promotion artifact](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35938835197/artifacts/10784171868) |
-| Actions Continuous Test handoff | Succeeded; enabled scheduling confirmed, without claiming a completed workload | [Continuous artifact](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/actions/runs/35938835197/artifacts/10783643381) |
-| Scenario issue lifecycle | Created, received validation/promotion/continuous results and closed by the workflow | [Issue #5](https://github.com/JoshuaKennedy234/LoginEnterprise-PatchValidationGate-Lab/issues/5) |
+| Application validation | PASS; both required applications executed once with zero failures | Validation artifact 10783618332 (run 35938835197) |
+| Automatic simulated promotion | Succeeded; `promotionMode=auto`, `approvedBy=policy`, `simulated=true` | Promotion artifact 10784171868 (run 35938835197) |
+| Actions Continuous Test handoff | Succeeded; enabled scheduling confirmed, without claiming a completed workload | Continuous artifact 10783643381 (run 35938835197) |
+| Scenario issue lifecycle | Created, received validation/promotion/continuous results and closed by the workflow | Issue #5 |
 | Restoration | 23.01 version/hash independently verified; fresh baseline application workloads PASSed | Private identity-preserving recovery and baseline-readiness records |
 | Bounded Continuous Test workload continuation | Both applications passed in fresh sessions on restored 23.01; controller-started after the Actions handoff | Separate private continuation observations, stop/drain and final preflight |
 | Final cleanup | Continuous Testing disabled, designated appliance and native target sessions drained, recovery-required false; temporary runner resources removed | Private final preflight and cleanup journals |
